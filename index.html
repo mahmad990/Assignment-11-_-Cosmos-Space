@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COSMOS - Space Dashboard</title>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/media.css">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="14" stroke="#6366f1" stroke-width="2"/>
+          <circle cx="16" cy="16" r="6" fill="#6366f1"/>
+          <path d="M16 2 L16 6 M16 26 L16 30 M2 16 L6 16 M26 16 L30 16" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-title">COSMOS</span>
+                <span class="logo-sub">Space Dashboard</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="today">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>                Today in Space
+            </a>
+            <a href="#" class="nav-item" data-section="launches">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Launches
+            </a>
+            <a href="#" class="nav-item" data-section="planets">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg> Planets
+            </a>
+        </nav>
+        <div class="sidebar-user">
+            <div class="user-avatar">SE</div>
+            <div class="user-info">
+                <span class="user-name">Space Explorer</span>
+                <span class="user-email">explorer@cosmos.space</span>
+            </div>
+            <button class="user-menu-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <h1>Space Explorer Dashboard</h1>
+                <p>Real-time space data from NASA &amp; SpaceDevs</p>
+            </div>
+            <div class="header-badges">
+                <span class="badge badge-live"><span class="dot"></span> Live Data</span>
+                <span class="badge badge-planets" id="planet-count-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/></svg>
+          8 Planets
+        </span>
+                <span class="badge badge-launches" id="launch-count-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 2L8 8H2l5 4-2 7 7-4 7 4-2-7 5-4h-6z"/></svg>
+          10 Launches
+        </span>
+            </div>
+        </header>
+
+        <!-- Sections -->
+        <main class="content-area">
+
+            <!-- TODAY IN SPACE -->
+            <section class="section active" id="section-today">
+                <div class="section-header">
+                    <div>
+                        <h2>Today in Space</h2>
+                        <p class="section-sub" id="apod-date-sub">Astronomy Picture of the Day</p>
+                    </div>
+                    <div class="date-controls">
+                        <input type="date" id="apod-date-input" class="date-input" />
+                        <button class="btn-primary" id="load-apod-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Load
+            </button>
+                        <button class="btn-secondary" id="today-btn">Today</button>
+                    </div>
+                </div>
+
+                <div class="apod-grid">
+                    <div class="apod-media-card" id="apod-media-container">
+                        <div class="loading-spinner" id="apod-loading">
+                            <div class="spinner"></div>
+                            <p>Loading today's image...</p>
+                        </div>
+                        <img id="apod-image" src="" alt="" style="display:none;" />
+                        <iframe id="apod-video" style="display:none;" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="apod-info-card" id="apod-info">
+                        <div class="apod-skeleton" id="apod-skeleton">
+                            <div class="skel-line skel-title"></div>
+                            <div class="skel-line skel-date"></div>
+                            <div class="skel-line"></div>
+                            <div class="skel-line"></div>
+                            <div class="skel-line"></div>
+                            <div class="skel-line short"></div>
+                        </div>
+                        <div id="apod-details" style="display:none;">
+                            <h3 id="apod-title"></h3>
+                            <p class="apod-date-display">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                <span id="apod-display-date"></span>
+                            </p>
+                            <p id="apod-explanation"></p>
+                            <p class="apod-copyright" id="apod-copyright"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LAUNCHES -->
+            <section class="section" id="section-launches">
+                <div class="section-header">
+                    <div>
+                        <h2>Upcoming Launches</h2>
+                        <p class="section-sub">Real-time tracking of the next missions to space</p>
+                    </div>
+                </div>
+
+                <div id="launches-loading" class="center-loading">
+                    <div class="spinner"></div>
+                    <p>Fetching upcoming launches...</p>
+                </div>
+
+                <!-- Featured Launch -->
+                <div id="featured-launch" style="display:none;" class="featured-launch-card">
+                    <div class="featured-badges">
+                        <span class="feat-badge">⭐ Featured Launch</span>
+                        <span class="status-badge" id="feat-status"></span>
+                    </div>
+                    <div class="featured-content">
+                        <div class="featured-left">
+                            <h3 id="feat-name"></h3>
+                            <div class="feat-meta">
+                                <span id="feat-agency"></span>
+                                <span id="feat-rocket"></span>
+                            </div>
+                            <div class="feat-details-grid">
+                                <div class="feat-detail">
+                                    <label>Launch Date</label>
+                                    <span id="feat-date"></span>
+                                </div>
+                                <div class="feat-detail">
+                                    <label>Launch Time</label>
+                                    <span id="feat-time"></span>
+                                </div>
+                                <div class="feat-detail">
+                                    <label>Location</label>
+                                    <span id="feat-location"></span>
+                                </div>
+                                <div class="feat-detail">
+                                    <label>Country</label>
+                                    <span id="feat-country"></span>
+                                </div>
+                            </div>
+                            <p id="feat-description"></p>
+                            <div class="feat-actions">
+                                <a id="feat-link" href="#" target="_blank" class="btn-primary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>                                    View Full Details
+                                </a>
+                                <button class="btn-icon" title="Favorite">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                </button>
+                                <button class="btn-icon" title="Notify">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                </button>
+                            </div>
+                        </div>
+                        <div class="featured-right">
+                            <img id="feat-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjgwIj4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI4MCIgZmlsbD0iIzBmMTQyOCIvPgogIDxwYXRoIGQ9Ik0yMDAgMjIwIEwyMDAgNjAiIHN0cm9rZT0iIzFlMmE0YSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTIwMCA2MCBDMjAwIDYwIDE2MCAxMDAgMTYwIDE1MCBMMTYwIDIyMCBMMjQwIDIyMCBMMjQwIDE1MCBDMjQwIDEwMCAyMDAgNjAgMjAwIDYwWiIgZmlsbD0iIzFlMmE0YSIvPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMjAiIHJ4PSI0MCIgcnk9IjEwIiBmaWxsPSIjNGY2ZWY3IiBvcGFjaXR5PSIwLjUiLz4KICA8dGV4dCB4PSIyMDAiIHk9IjI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzRhNWE4MCIgZm9udC1zaXplPSIxMiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSI+TEFVTkNIIFBFTkRJTkc8L3RleHQ+Cjwvc3ZnPg=="
+                                alt="Launch" />
+                            <div class="content-loading-overlay" id="feat-img-loading">CONTENT LOADING...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Upcoming Launches -->
+                <div id="launches-list-section" style="display:none;">
+                    <h3 class="sub-heading">All Upcoming Launches</h3>
+                    <div class="launches-grid" id="launches-grid"></div>
+                </div>
+            </section>
+
+            <!-- PLANETS -->
+            <section class="section" id="section-planets">
+                <div id="planets-loading" class="center-loading">
+                    <div class="spinner"></div>
+                    <p>Loading solar system data...</p>
+                </div>
+
+                <!-- Planet Selector Carousel -->
+                <div id="planets-content" style="display:none;">
+                    <div class="planets-carousel" id="planets-carousel"></div>
+
+                    <div class="planet-detail-grid" id="planet-detail-area">
+                        <!-- Planet main info -->
+                        <div class="planet-main-card" id="planet-main">
+                            <!-- filled by JS -->
+                        </div>
+                        <!-- Planet side info -->
+                        <div class="planet-side-cards" id="planet-side">
+                            <!-- filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/bootstrap.bundle.js"></script>
+</body>
+
+</html>
